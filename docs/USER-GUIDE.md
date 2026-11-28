@@ -16,7 +16,7 @@ at every edge is a lens that displaces what's behind it, splits it by wavelength
 throws a bright caustic just inside a dark rim. Behind all of it is a condenser with a
 hot spot, a colour temperature and a round gate.
 
-> **Before you rely on this:** released at **v0.1.6**, whose OpenFX build now renders on
+> **Before you rely on this:** released at **v0.1.7**. Since v0.1.6 the OpenFX build renders on
 > DaVinci Resolve's Fusion page, with the generator moving there. The model exists twice, once in
 > GLSL for the GPU and once in C++ for the OpenFX build, and the two are measured
 > against each other across **1.6 million values** over every control, with no
@@ -30,7 +30,10 @@ hot spot, a colour temperature and a round gate.
 > build this release ships, on a machine with no graphics card, so it says the plugin
 > is correct and nothing at all about how fast it is. As of v0.1.6 the OpenFX build
 > renders as a Fusion tool in DaVinci Resolve Studio 21.1 on macOS, where v0.1.5's failed
-> every frame, and its generator moves there; no other page of Resolve has been tried. The
+> every frame, and its generator moves there; no other page of Resolve has been tried. As of
+> v0.1.7 both Resolume plugins have had their preset menus checked in Arena 7.29 on macOS:
+> every preset is listed, and applying each one gives exactly the values it should. That check
+> sets values and reads them back, so it says nothing about how the oil looks there. The
 > Linux build has never been run. Everything else above runs the plugin directly or runs
 > the OpenFX bundle through a test host.
 >
@@ -250,6 +253,14 @@ Two things worth knowing:
   persistence below 1, so nothing in it can ever be brighter than the brightest
   oil that's been through it.
 
+**From v0.1.7 it steps once per instant, not once per draw.** Resolume draws each
+instant for the preview and the output, and before v0.1.7 every draw stepped the
+buffer, so in Resolume the old oil faded twice as fast as Simmer said and the
+preview and the output were a step apart. Now a draw at the same host time, to
+within half a millisecond, shows what the last frame left. If the clock stops
+altogether (more than eight draws in a row at the same time), every draw steps
+it again, as it did before.
+
 **It doesn't exist in the OpenFX build.** That host renders frames in any
 order, alone, on several threads at once, and a feedback buffer there either
 serialises it or renders differently every time. An effect that doesn't match
@@ -288,6 +299,40 @@ pale dye at low Density cuts a fainter matte than a saturated one does. Turn
 Density up if you want a harder edge.
 
 **Mix:** dry/wet against the untouched clip. **Flenser Lamp only.**
+
+---
+
+## Presets
+
+**Preset** holds eight, the same in all four plugins and described in the README: Overhead
+Projector, Optikinetics, Alcohol Burn, Ink in Water, Sodium, Clear Water, Beading and Slow
+Bloom. Picking one sets everything about how the wheel looks; moving any of the controls it set
+drops the dropdown back to Custom. They leave **Seed**, **Mix**, **Mode**, **Simmer** and
+**Smear** alone on purpose: Seed is how you get a different wheel out of the same look, Mix is
+how you pull any of it back, Mode is about what the clip is doing in the composition, and Simmer
+and Smear don't exist in the OpenFX build.
+
+### Presets in Resolume's own menu
+
+From v0.1.7 Resolume's own preset menu, the dropdown at the top of the source's or the effect's
+panel, has twelve in both SW Flenser and SW Flenser Lamp: the eight factory presets, which also
+set the Preset control so the two agree, plus four the control doesn't have.
+
+- **Single Dye**: the wheel charged with one bottle (the Mono palette), the lamp turned up.
+- **Spectrum Wheel**: every colour there is, spread as far as it goes, on a wheel turning in its
+  holder.
+- **Duotone Drift**: two complementary dyes, the cells drifting a long way, slowly.
+- **Hot Lamp**: the lamp driven hard, a strong hot spot, and the cold blue-white of a discharge
+  head, through a soft round gate.
+
+There's nothing to install. The first time Arena or Avenue loads each plugin, it writes its own
+into `Documents/Resolume Arena/Presets/Sources/SW Flenser/` or
+`Documents/Resolume Arena/Presets/Video Effects/SW Flenser Lamp/` (Avenue's own folder in Avenue)
+before Resolume reads that folder, so they're there on the first launch. Loaded anywhere but
+Resolume, it writes nothing. They leave the same five controls alone as the Preset control does,
+and on the Lamp Arena's own Opacity too. Flenser only replaces a preset it wrote and you haven't
+changed: edit one and yours stays, delete one and it stays gone. Delete a plugin's whole folder
+to get all of its back. Set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
 
 ---
 

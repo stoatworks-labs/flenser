@@ -32,6 +32,7 @@
       "params": {
         "Hotspot": 0.85,
         "Temperature": 0.25,
+        "Gate": 0.7,
         "Gate Soft": 0.5,
         "Lamp": 0.85
       }

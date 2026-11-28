@@ -80,7 +80,7 @@
         <ParamRange name="Temperature" T="DOUBLE" default="0.5799999833106995" value="0.25">
           <PhaseSourceStatic name="PhaseSourceStatic"/>
         </ParamRange>
-        <ParamRange name="Gate" T="DOUBLE" default="1" value="1">
+        <ParamRange name="Gate" T="DOUBLE" default="1" value="0.7">
           <PhaseSourceStatic name="PhaseSourceStatic"/>
         </ParamRange>
         <ParamRange name="Gate Soft" T="DOUBLE" default="0.20000000298023224" value="0.5">

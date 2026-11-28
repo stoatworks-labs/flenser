@@ -9,8 +9,10 @@
 > the Resolume build, 0 of 921,600 through the OpenFX one. As of v0.1.2 **both Resolume
 > plugins load and register in Arena 7.27.1 on Windows**, checked with the build that release
 > ships on a machine with no graphics card, so it says the plugin is correct and nothing about
-> how fast it is. As of v0.1.6 the OpenFX build **renders on DaVinci Resolve's Fusion page**
-> (Resolve Studio 21.1, macOS), where v0.1.5's failed every frame, and its generator moves
+> how fast it is. As of v0.1.7 both have had their preset menus checked in Arena 7.29 on
+> macOS, which sets values and reads them back rather than looking at the picture. As of
+> v0.1.6 the OpenFX build **renders on DaVinci Resolve's Fusion page** (Resolve Studio 21.1,
+> macOS), where v0.1.5's failed every frame, and its generator moves
 > there. No other page of Resolve has been tried, and the Linux build has never been run. The
 > "what is actually verified" section of [AGENTS.md](AGENTS.md) has the rest. Check it in your
 > own rig before you trust it in a show.
@@ -100,6 +102,25 @@ Eight factory presets, in both builds, from one table:
 | **Beading** | Merge at zero: separate hard-edged beads. A mask, a pixel-map driver, a title background. |
 | **Slow Bloom** | Three enormous cells nearly filling the gate. Almost a colour wash. |
 
+**Resolume's own preset menu** (the dropdown at the top of the source's or the
+effect's panel) has twelve from v0.1.7, in both SW Flenser and SW Flenser Lamp:
+the eight above, which also set the Preset control so the two agree, plus four
+the control doesn't have. **Single Dye** charges the wheel with one bottle and
+turns the lamp up; **Spectrum Wheel** spreads every colour there is round a
+wheel that turns in its holder; **Duotone Drift** is two complementary dyes,
+cells drifting a long way, slowly; **Hot Lamp** drives the lamp hard, with a
+strong hot spot and the cold blue-white of a discharge head, through a soft
+round gate. There's nothing to
+install: the first time Arena or Avenue loads each plugin, it writes its own
+into `Documents/Resolume Arena/Presets/Sources/SW Flenser/` or
+`Documents/Resolume Arena/Presets/Video Effects/SW Flenser Lamp/` (Avenue's own
+folder in Avenue) before Resolume reads that folder. Loaded anywhere but
+Resolume, it writes nothing. Like the Preset control, they leave Seed, Mix,
+Mode, Simmer and Smear alone, and on the Lamp Arena's Opacity too. Flenser only
+replaces a preset it wrote and you haven't changed: edit one and yours stays,
+delete one and it stays gone. Delete a plugin's folder to get all of its back,
+or set `STOATWORKS_ARENA_PRESETS=off` to stop it writing anything.
+
 [![Flenser — a liquid light show as a Resolume plugin](docs/video-thumb.png)](https://www.youtube.com/watch?v=QJ50vPvVlDc)
 
 *[Watch it running](https://www.youtube.com/watch?v=QJ50vPvVlDc) (48 seconds), rendered
@@ -177,6 +198,13 @@ Simmer is the exception, on purpose: a feedback buffer, advected along the churn
 carried forward under a ceiling. It's the one thing a closed-form field can't do, which is
 leave a trail behind a moving cell, because that needs to know where the oil *was*.
 
+From v0.1.7 Simmer steps once per instant, not once per draw. Resolume draws each instant for
+the preview and the output, so before v0.1.7 the buffer stepped twice a frame there: the old oil
+faded twice as fast as Simmer said, and the preview and the output were a step apart. Now a
+draw at the same host time, to within half a millisecond, shows what the last frame left. More
+than eight of those in a row is taken as a stopped clock, and then every draw steps it again,
+as before.
+
 OpenFX hosts render frames in any order, each on its own, on several threads at once. Resolve
 will quite normally render frame 500 before frame 4. A feedback buffer in that host either
 serialises it or renders differently every time, and an effect that doesn't match its own
@@ -197,7 +225,8 @@ cmake --build build
 `CLAUDE.md` is the command reference. `AGENTS.md` is the *why*, including the list of traps
 and a straight account of what's verified and what's only assumed. **Read that before
 telling anybody this works in a host**, because the only real hosts it's met are Resolume
-Arena on a Windows machine with no graphics card, and Resolve's Fusion page.
+Arena on a Windows machine with no graphics card, Arena 7.29 on a Mac for a check of its
+preset menus, and Resolve's Fusion page.
 
 Verify without a host:
 
@@ -207,7 +236,11 @@ tools/verify.sh
 
 Among other things, that checks that a clear wheel leaves the picture exactly as it found it
 (0/255), and that the GLSL half of the model and the C++ half still agree with each other
-across a million and a half comparisons.
+across a million and a half comparisons. It also checks that thirty frames with Simmer on,
+drawn three times each at the same time as Resolume does, come out the same to the byte as
+the same thirty drawn once, in both Resolume plugins (`fltest --repeat 3`), and that
+Resolume's preset menu still matches the Preset control (`tools/arena_presets_table.py
+--check`, and the preset kit's `build . --check` on the compiled-in XML).
 
 ---
 

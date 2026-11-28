@@ -527,6 +527,17 @@ where there should have been forty, in the demo only, with nothing to see.
   effect build, and all 31 that apply in the generator.
 - **Factory presets**: all 8, against all 3 host behaviours, in both bundles —
   48 cases.
+- **A repeated instant steps Simmer once.** Thirty frames at Simmer 0.8 drawn
+  once, against the same thirty drawn three times each at the same host time
+  (`fltest --repeat 3`), are the same picture to the byte, in both bundles.
+  Before v0.1.7 every draw stepped the buffer; now a draw within
+  `kRepeatSeconds` (half a millisecond) of the last one shows what the last
+  frame left, unless the buffer has never been written, and more than
+  `kMaxRepeats` (8) in a row is a stopped clock, so every draw steps it again.
+- **Resolume's own preset menu matches the Preset control**:
+  `tools/arena_presets_table.py --check` holds `presets/arena.json` to
+  `source/Presets.h` for both plugins, and the preset kit's `build . --check`
+  holds the compiled-in XML to `presets/arena.json`.
 - **The demo's shaders** are this repo's, character for character (7 literals).
   **The demo's maths** agrees with the plugin's across 888 comparisons, largest
   difference 2.6e-6.
@@ -546,12 +557,17 @@ where there should have been forty, in the demo only, with nothing to see.
 
 ### Assumed, not measured
 
-- ☠️ **It has never been loaded into Resolume on a Mac** (on Windows, see
-  below). Everything above runs the
-  plugin class directly in a headless GL context. The things that only a real
-  host exercises are: `plugMain` and `instantiateGL` (the `SetTextParameter`
-  trap lives there), whether Resolume honours the parameter groups, and what
-  the host's clock and blend state actually look like on the way in.
+- ☠️ **On a Mac, Resolume has only checked the preset menus** (on Windows, see
+  below). In Arena 7.29 on macOS every preset of both plugins is listed, and
+  adding each plugin with each preset gives exactly the values
+  `presets/arena.json` asks for (`arena_presets.py check`, from
+  stoatworks-backend/resolume-presets). That check sets values and reads them
+  back; it never looks at the oil. Everything else above runs the plugin class
+  directly in a headless GL context. What only a real host shows is still
+  unseen on a Mac: whether Resolume honours the parameter groups, what the
+  picture looks like there, and what the host's clock and blend state actually
+  look like on the way in. The Simmer repeat fix is checked in the harness, not
+  in Resolume.
 - ☠️ **In DaVinci Resolve it has only been run as a Fusion tool.** On
   2026-10-04, in Resolve Studio 21.1 on macOS, the guarded build rendered on the
   Fusion page, and with the frame-varying flag the generator's frames move (the
