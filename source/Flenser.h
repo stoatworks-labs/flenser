@@ -290,6 +290,10 @@ private:
 	//---------------------------------------------------------------------
 	double hostTime     = -1.0;
 	double lastHostTime = -1.0;
+
+	/// Frames in a row at the same host time. A few are the host drawing one
+	/// instant more than once; a long run is a clock that has stopped.
+	int repeatRun = 0;
 	double boilPhase    = 0.0;
 
 	/// A phase advancing at a rate that may change under it, without the

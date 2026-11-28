@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Preset name="Duotone Drift" uniqueId="FL01" className="SW Flenser">
+  <versionInfo name="Resolume Arena" majorVersion="7" minorVersion="29" microVersion="0" revision="33052"/>
+  <VideoSource storage="0" name="VideoSource" type="GeneratorVideoSource">
+    <RenderPass name="SW Flenser" type="FFGLGenerator" uniqueTypeId="FL01" uniqueId="1502084370373" baseType="Generator">
+      <Params name="Params">
+        <ParamRange name="Cells" T="DOUBLE" default="0.8600000143051147" value="0.8600000143051147">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Size" T="DOUBLE" default="0.6200000047683716" value="0.6200000047683716">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Variation" T="DOUBLE" default="0.4000000059604645" value="0.4000000059604645">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Merge" T="DOUBLE" default="0.7799999713897705" value="0.7799999713897705">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Spread" T="DOUBLE" default="0.8500000238418579" value="0.8500000238418579">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Scatter" T="DOUBLE" default="0.30000001192092896" value="0.30000001192092896">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Speed" T="DOUBLE" default="0.14000000059604645" value="0.08">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Drift" T="DOUBLE" default="0.6000000238418579" value="0.8">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Spin" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Churn" T="DOUBLE" default="0.8999999761581421" value="0.8999999761581421">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Grain" T="DOUBLE" default="0.699999988079071" value="0.699999988079071">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Boil" T="DOUBLE" default="0.20000000298023224" value="0.20000000298023224">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Density" T="DOUBLE" default="0.8500000238418579" value="0.8500000238418579">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Refraction" T="DOUBLE" default="0.6200000047683716" value="0.6200000047683716">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Dispersion" T="DOUBLE" default="0.30000001192092896" value="0.30000001192092896">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Meniscus" T="DOUBLE" default="0.5" value="0.5">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Caustic" T="DOUBLE" default="0.4000000059604645" value="0.4000000059604645">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Rim" T="DOUBLE" default="0.3799999952316284" value="0.3799999952316284">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Palette" T="FLOAT" default="0" value="4" storeChoices="0"/>
+        <ParamRange name="Hue" T="DOUBLE" default="0" value="0.55">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Hue Spread" T="DOUBLE" default="0.800000011920929" value="0.800000011920929">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Saturation" T="DOUBLE" default="0.8500000238418579" value="0.8500000238418579">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Lamp" T="DOUBLE" default="0.6200000047683716" value="0.6200000047683716">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Hotspot" T="DOUBLE" default="0.20000000298023224" value="0.20000000298023224">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Temperature" T="DOUBLE" default="0.5799999833106995" value="0.5799999833106995">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Gate" T="DOUBLE" default="1" value="1">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamRange name="Gate Soft" T="DOUBLE" default="0.20000000298023224" value="0.20000000298023224">
+          <PhaseSourceStatic name="PhaseSourceStatic"/>
+        </ParamRange>
+        <ParamChoice name="Preset" T="FLOAT" default="0" value="0" storeChoices="0"/>
+      </Params>
+      <FFGLPlugin name="FFGLPlugin" uniqueId="FL01"/>
+    </RenderPass>
+  </VideoSource>
+</Preset>

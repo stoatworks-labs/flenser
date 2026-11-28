@@ -1,4 +1,5 @@
 #include "Flenser.h"
+#include "ArenaPresets.h"
 
 #include "Controls.h"
 #include "Diag.h"
@@ -37,6 +38,18 @@ constexpr double kMaxFrameDelta = 0.25;
 
 /// Frames that must agree before the host's clock unit is settled.
 constexpr int kClockVotes = 4;
+
+/// Closer than this to the last frame's time is the same instant rendered
+/// again, not a new frame: Resolume draws one instant for the preview, the
+/// output and a thumbnail. Half a millisecond is 2000 fps, which no real frame
+/// rate reaches.
+constexpr double kRepeatSeconds = 0.0005;
+
+/// More repeats in a row than any host draws one instant for: past this the
+/// clock is stuck -- a host that never advances it, or one paused while the
+/// picture still moves -- and every frame steps the simmer again, as it did
+/// before repeats were detected at all.
+constexpr int kMaxRepeats = 8;
 
 /// How much of the previous frame the simmer buffer keeps, at Simmer 1.
 ///
@@ -287,6 +300,11 @@ FlenserPlugin::FlenserPlugin( bool overInputValue ) :
 	FFGLLog::LogToHost( overInput ? "Created Flenser Lamp effect" : "Created Flenser source" );
 
 	diag::init();
+
+	// Resolume's own preset menu. The constructor and not InitGL: the SDK
+	// builds a prototype instance when the plugin loads, before Arena lists
+	// its presets, so they are there on the very first launch.
+	stoatworks::arena_presets::installBundled( &flenser::diag::info );
 }
 
 //---------------------------------------------------------------------------
@@ -535,8 +553,23 @@ FFResult FlenserPlugin::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	const double now = ( raw >= 0.0 && clockScale != 0.0 ) ? raw * clockScale
 	                                                       : wallNow - wallStart;
 
-	//Integrate the boil rate; never rescale its history.
+	// The same instant rendered again. Simmer is a feedback buffer stepped
+	// once per draw, so under Resolume, which draws each instant for the
+	// preview and the output, it was stepped twice a frame: the old oil
+	// faded twice as fast as Simmer said, and the preview and the output
+	// were a step apart. A repeat now draws what the last frame left.
+	bool repeated = false;
 	if( lastHostTime >= 0.0 )
+	{
+		const double step = now - lastHostTime;
+		if( step >= 0.0 && step < kRepeatSeconds )
+			repeated = ++repeatRun <= kMaxRepeats;
+		else
+			repeatRun = 0;
+	}
+
+	//Integrate the boil rate; never rescale its history.
+	if( lastHostTime >= 0.0 && !repeated )
 	{
 		const double delta = std::clamp( now - lastHostTime, 0.0, kMaxFrameDelta );
 		boilPhase += delta * static_cast< double >( BoilFromParam( params[ PT_BOIL ] ) );
@@ -547,7 +580,10 @@ FFResult FlenserPlugin::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 		            + " scale=" + std::to_string( clockScale )
 		            + " seconds=" + std::to_string( now ) );
 
-	lastHostTime = now;
+	// Not moved on a repeat, so a run of them cannot creep forward into
+	// looking like a frame.
+	if( !repeated )
+		lastHostTime = now;
 
 	//---------------------------------------------------------------------
 	// The wheel, resolved once for this frame.
@@ -663,7 +699,9 @@ FFResult FlenserPlugin::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	//---------------------------------------------------------------------
 	// 2. Simmer. Skipped entirely when it is off, which is the default.
 	//---------------------------------------------------------------------
-	if( simmer > 0.0f )
+	//On a repeat the buffer already holds this instant's simmer -- unless it
+	//has never been written, in which case the first draw primes it.
+	if( simmer > 0.0f && ( !repeated || !feedPrimed ) )
 	{
 		const int from = feedIndex;
 		const int to   = 1 - feedIndex;

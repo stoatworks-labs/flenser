@@ -1,0 +1,40 @@
+{
+  "both": [
+    {
+      "name": "Single Dye",
+      "params": {
+        "Palette": "Mono",
+        "Lamp": 0.7,
+        "Hotspot": 0.5,
+        "Hue": 0.58
+      }
+    },
+    {
+      "name": "Spectrum Wheel",
+      "params": {
+        "Palette": "Spectrum",
+        "Hue Spread": 1.0,
+        "Speed": 0.3,
+        "Spin": 0.65
+      }
+    },
+    {
+      "name": "Duotone Drift",
+      "params": {
+        "Palette": "Duotone",
+        "Hue": 0.55,
+        "Drift": 0.8,
+        "Speed": 0.08
+      }
+    },
+    {
+      "name": "Hot Lamp",
+      "params": {
+        "Hotspot": 0.85,
+        "Temperature": 0.25,
+        "Gate Soft": 0.5,
+        "Lamp": 0.85
+      }
+    }
+  ]
+}

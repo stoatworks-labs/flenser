@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.15)
 
 project(Flenser
-    VERSION 0.1.6
+    VERSION 0.1.7
     LANGUAGES CXX
 )
 
@@ -96,12 +96,21 @@ add_library(flenser_core OBJECT
     source/Presets.h
     source/Flenser.h
     source/Flenser.cpp
+    source/ArenaPresets.h
+    source/ArenaPresets.cpp
 )
 
 target_include_directories(flenser_core PUBLIC source)
 target_link_libraries(flenser_core PUBLIC ffgl::sdk)
 target_compile_definitions(flenser_core PUBLIC FLENSER_VERSION="${PROJECT_VERSION}")
 set_target_properties(flenser_core PROPERTIES POSITION_INDEPENDENT_CODE ON)
+
+# Arena-native presets (presets/arena/**.xml, built by arena_presets.py),
+# written into Resolume's preset folders on first load, both plugins' presets
+# in both bundles, under one ledger keyed by FL01. See source/ArenaPresets.h.
+# Anywhere but Resolume it writes nothing.
+include(cmake/ArenaPresets.cmake)
+arena_presets_embed(flenser_core "${CMAKE_CURRENT_SOURCE_DIR}/presets/arena" FL01)
 
 # On Windows/Linux the SDK headers we include pull in <GL/glew.h>. The SDK links
 # GLEW privately, so consumers need it too -- for the include path, and for the

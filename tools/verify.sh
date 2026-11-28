@@ -235,6 +235,28 @@ else
 fi
 
 echo
+echo "== repeat: the same instant drawn three times is still one frame"
+# Resolume draws each instant more than once -- the preview, the output, a
+# thumbnail -- and Simmer is a feedback buffer, so before v0.1.7 every repeat
+# stepped it again and the oil faded faster than Simmer said. Thirty frames
+# drawn once against the same thirty drawn three times each, with Simmer on,
+# must be the same picture to the byte, in both builds.
+repeat_dir=$( mktemp -d )
+for build_kind in --effect --source; do
+	./$BUILD/fltest $build_kind --set "Simmer=0.8" --frames 30 --width 320 --height 180 \
+		--out "$repeat_dir/once.png" >/dev/null 2>&1
+	./$BUILD/fltest $build_kind --set "Simmer=0.8" --frames 30 --width 320 --height 180 --repeat 3 \
+		--out "$repeat_dir/thrice.png" >/dev/null 2>&1
+	if cmp -s "$repeat_dir/once.png" "$repeat_dir/thrice.png"; then
+		echo "   ${build_kind#--}: drawn once and drawn three times are the same picture"
+	else
+		echo "   *** ${build_kind#--}: drawing each frame three times changed the picture"
+		failures+=("repeat (${build_kind#--})")
+	fi
+done
+rm -rf "$repeat_dir"
+
+echo
 echo "== sweep: no control silently dead"
 for variant in effect source; do
 	flag=""
@@ -334,6 +356,32 @@ for bundle_name in "Flenser" "Flenser Lamp"; do
 		echo "     cmake -B build-universal -DCMAKE_BUILD_TYPE=Release && cmake --build build-universal"
 	fi
 done
+
+# ---------------------------------------------------------------------------
+# Resolume's own preset menu.
+#
+# presets/arena.json is generated from source/Presets.h, and the XML CMake compiles in is built from presets/arena.json by
+# stoatworks-backend/resolume-presets. Both must be current. The kit lives outside this repo,
+# so a machine without the backend checkout skips that half.
+# ---------------------------------------------------------------------------
+echo
+echo "== Arena presets: Resolume's own menu matches the Preset control"
+if python3 tools/arena_presets_table.py --check; then
+	:
+else
+	failures+=("arena presets table")
+fi
+KIT="${ARENA_PRESETS_KIT:-$HOME/Projects/infrastructure/stoatworks-backend/resolume-presets/arena_presets.py}"
+if [[ -f "$KIT" ]]; then
+	if python3 "$KIT" build . --check; then
+		echo "   presets/arena/**.xml agrees with presets/arena.json"
+	else
+		echo "   *** presets/arena/**.xml is stale: run $KIT build ."
+		failures+=("arena presets xml")
+	fi
+else
+	echo "   skipped: no preset kit at $KIT (set ARENA_PRESETS_KIT)"
+fi
 
 echo
 if (( ${#failures[@]} == 0 )); then

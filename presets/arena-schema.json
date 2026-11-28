@@ -1,0 +1,580 @@
+{
+  "SW Flenser": {
+    "uid": "FL01",
+    "kind": "source",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Cells",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8600000143051147
+      },
+      {
+        "name": "Size",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Variation",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Merge",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.7799999713897705
+      },
+      {
+        "name": "Spread",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Scatter",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Seed",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Speed",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.14000000059604645
+      },
+      {
+        "name": "Drift",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6000000238418579
+      },
+      {
+        "name": "Spin",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Churn",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8999999761581421
+      },
+      {
+        "name": "Grain",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.699999988079071
+      },
+      {
+        "name": "Boil",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Density",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Refraction",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Dispersion",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Meniscus",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Caustic",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Rim",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3799999952316284
+      },
+      {
+        "name": "Palette",
+        "type": "choice",
+        "options": [
+          "Aniline",
+          "Duotone",
+          "Ink",
+          "Mono",
+          "Sodium",
+          "Spectrum"
+        ],
+        "default": "Aniline",
+        "values": [
+          0.0,
+          4.0,
+          1.0,
+          5.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Hue",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Hue Spread",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.800000011920929
+      },
+      {
+        "name": "Saturation",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Lamp",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Hotspot",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Temperature",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5799999833106995
+      },
+      {
+        "name": "Gate",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Gate Soft",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Simmer",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Smear",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.44999998807907104
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "options": [
+          "Colourise",
+          "Matte",
+          "Over",
+          "Project"
+        ],
+        "default": "Project",
+        "values": [
+          2.0,
+          3.0,
+          1.0,
+          0.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Mix",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Alcohol Burn",
+          "Beading",
+          "Clear Water",
+          "Ink in Water",
+          "Optikinetics",
+          "Overhead Projector",
+          "Slow Bloom",
+          "Sodium"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          3.0,
+          7.0,
+          6.0,
+          4.0,
+          2.0,
+          1.0,
+          8.0,
+          5.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  },
+  "SW Flenser Lamp": {
+    "uid": "FL02",
+    "kind": "effect",
+    "harvested_from": "Arena 7.29.0",
+    "params": [
+      {
+        "name": "Opacity",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0,
+        "drywet": true
+      },
+      {
+        "name": "Cells",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8600000143051147
+      },
+      {
+        "name": "Size",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Variation",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Merge",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.7799999713897705
+      },
+      {
+        "name": "Spread",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Scatter",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Seed",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Speed",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.14000000059604645
+      },
+      {
+        "name": "Drift",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6000000238418579
+      },
+      {
+        "name": "Spin",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Churn",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8999999761581421
+      },
+      {
+        "name": "Grain",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.699999988079071
+      },
+      {
+        "name": "Boil",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Density",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Refraction",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Dispersion",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.30000001192092896
+      },
+      {
+        "name": "Meniscus",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5
+      },
+      {
+        "name": "Caustic",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.4000000059604645
+      },
+      {
+        "name": "Rim",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.3799999952316284
+      },
+      {
+        "name": "Palette",
+        "type": "choice",
+        "options": [
+          "Aniline",
+          "Duotone",
+          "Ink",
+          "Mono",
+          "Sodium",
+          "Spectrum"
+        ],
+        "default": "Aniline",
+        "values": [
+          0.0,
+          4.0,
+          1.0,
+          5.0,
+          2.0,
+          3.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Hue",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Hue Spread",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.800000011920929
+      },
+      {
+        "name": "Saturation",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.8500000238418579
+      },
+      {
+        "name": "Lamp",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.6200000047683716
+      },
+      {
+        "name": "Hotspot",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Temperature",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.5799999833106995
+      },
+      {
+        "name": "Gate",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Gate Soft",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.20000000298023224
+      },
+      {
+        "name": "Simmer",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.0
+      },
+      {
+        "name": "Smear",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 0.44999998807907104
+      },
+      {
+        "name": "Mode",
+        "type": "choice",
+        "options": [
+          "Colourise",
+          "Matte",
+          "Over",
+          "Project"
+        ],
+        "default": "Project",
+        "values": [
+          2.0,
+          3.0,
+          1.0,
+          0.0
+        ],
+        "default_value": 0.0
+      },
+      {
+        "name": "Mix",
+        "type": "range",
+        "min": 0.0,
+        "max": 1.0,
+        "default": 1.0
+      },
+      {
+        "name": "Preset",
+        "type": "choice",
+        "options": [
+          "Custom",
+          "Alcohol Burn",
+          "Beading",
+          "Clear Water",
+          "Ink in Water",
+          "Optikinetics",
+          "Overhead Projector",
+          "Slow Bloom",
+          "Sodium"
+        ],
+        "default": "Custom",
+        "values": [
+          0.0,
+          3.0,
+          7.0,
+          6.0,
+          4.0,
+          2.0,
+          1.0,
+          8.0,
+          5.0
+        ],
+        "default_value": 0.0
+      }
+    ]
+  }
+}

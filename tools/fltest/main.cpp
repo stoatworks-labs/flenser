@@ -1038,7 +1038,7 @@ void driveClock( FlenserPlugin& plugin, double seconds )
 std::vector< unsigned char > renderFrames( FlenserPlugin& plugin, bool overInput,
                                            int width, int height, int frames, double fps,
                                            const std::function< void( int ) >* perFrame = nullptr,
-                                           bool staticCard = false )
+                                           bool staticCard = false, int repeat = 1 )
 {
 	FFGLViewportStruct viewport { 0, 0, static_cast< FFUInt32 >( width ), static_cast< FFUInt32 >( height ) };
 	plugin.InitGL( &viewport );
@@ -1077,13 +1077,18 @@ std::vector< unsigned char > renderFrames( FlenserPlugin& plugin, bool overInput
 		process.inputTextures    = inputs;
 		process.HostFBO          = outputFbo;
 
-		driveClock( plugin, static_cast< double >( frame ) / fps );
+		//The same instant drawn `repeat` times, clock and picture unchanged:
+		//what Resolume does for its preview, its output and a thumbnail.
+		for( int pass = 0; pass < repeat; ++pass )
+		{
+			driveClock( plugin, static_cast< double >( frame ) / fps );
 
-		glBindFramebuffer( GL_FRAMEBUFFER, outputFbo );
-		glViewport( 0, 0, width, height );
-		glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
-		glClear( GL_COLOR_BUFFER_BIT );
-		plugin.ProcessOpenGL( &process );
+			glBindFramebuffer( GL_FRAMEBUFFER, outputFbo );
+			glViewport( 0, 0, width, height );
+			glClearColor( 0.0f, 0.0f, 0.0f, 0.0f );
+			glClear( GL_COLOR_BUFFER_BIT );
+			plugin.ProcessOpenGL( &process );
+		}
 	}
 
 	std::vector< unsigned char > result = readBackRaw( outputFbo, width, height );
@@ -1678,7 +1683,8 @@ void usage()
 		"\n"
 		"  --set \"Name=v\"    set a parameter by display name (repeatable)\n"
 		"  --preset NAME     apply a factory preset before any --set\n"
-		"  --width N  --height N  --frames N  --fps N\n" );
+		"  --width N  --height N  --frames N  --fps N\n"
+		"  --repeat N        draw every frame N times at the same time, as Resolume does\n" );
 }
 } // namespace
 
@@ -1706,6 +1712,7 @@ int main( int argc, char** argv )
 	int height  = 360;
 	int frames  = 30;
 	double fps  = 60.0;
+	int repeat  = 1;
 
 	for( int i = 1; i < argc; ++i )
 	{
@@ -1728,6 +1735,8 @@ int main( int argc, char** argv )
 			height = std::atoi( next().c_str() );
 		else if( argument == "--frames" )
 			frames = std::atoi( next().c_str() );
+		else if( argument == "--repeat" )
+			repeat = std::max( 1, std::atoi( next().c_str() ) );
 		else if( argument == "--fps" )
 			fps = std::atof( next().c_str() );
 		else if( argument == "--source" )
@@ -1948,7 +1957,7 @@ int main( int argc, char** argv )
 		{
 			const std::vector< unsigned char > image =
 				renderFrames( plugin, overInput, width, height, frames, fps,
-				              tracks.empty() ? nullptr : &perFrame );
+				              tracks.empty() ? nullptr : &perFrame, false, repeat );
 
 			if( !writePng( outPath, width, height, image ) )
 			{
